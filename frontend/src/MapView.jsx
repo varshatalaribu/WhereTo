@@ -9,10 +9,10 @@ L.Icon.Default.mergeOptions({
   shadowUrl: markerShadow,
 })
 
-function MapView() {
+function MapView({ center }) {
   return (
     <MapContainer
-      center={[42.355, -71.065]}
+      center={center}
       zoom={15}
       style={{ height: '500px', width: '100%' }}
     >
@@ -20,7 +20,7 @@ function MapView() {
         url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
         attribution="&copy; OpenStreetMap contributors"
       />
-      <Marker position={[42.355, -71.065]}>
+      <Marker position={center}>
         <Popup>Boston Common: our starting point!</Popup>
       </Marker>
     </MapContainer>

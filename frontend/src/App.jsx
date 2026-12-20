@@ -3,6 +3,7 @@ import MapView from './MapView'
 
 function App() {
   const [place, setPlace] = useState('')
+  const [center, setCenter] = useState([40.758, -73.9855])
 
   return (
     <div>
@@ -14,7 +15,7 @@ function App() {
         onChange={(event) => setPlace(event.target.value)}
       />
       <p>You typed: {place}</p>
-      <MapView />
+      <MapView center={center} />
     </div>
   )
 }
