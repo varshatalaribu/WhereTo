@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import MapView from './MapView'
 
 function App() {
   const [place, setPlace] = useState('')
@@ -13,6 +14,7 @@ function App() {
         onChange={(event) => setPlace(event.target.value)}
       />
       <p>You typed: {place}</p>
+      <MapView />
     </div>
   )
 }
