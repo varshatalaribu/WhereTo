@@ -4,6 +4,7 @@ import MapView from './MapView'
 function App() {
   const [place, setPlace] = useState('')
   const [center, setCenter] = useState([40.758, -73.9855])
+  const [placeName, setPlaceName] = useState('Boston Common')
 
   async function handleSearch() {
     const key = import.meta.env.VITE_GEOAPIFY_KEY
@@ -21,6 +22,7 @@ function App() {
     }
 
     setCenter([result.properties.lat, result.properties.lon])
+    setPlaceName(result.properties.formatted)
   }
 
   return (
@@ -34,7 +36,7 @@ function App() {
       />
       <button onClick={handleSearch}>Search</button>
       <p>You typed: {place}</p>
-      <MapView center={center} />
+      <MapView center={center} placeName={placeName} />
     </div>
   )
 }

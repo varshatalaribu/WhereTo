@@ -1,4 +1,5 @@
-import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet'
+import { useEffect } from 'react'
+import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
 import L from 'leaflet'
 import markerIcon from 'leaflet/dist/images/marker-icon.png'
@@ -9,7 +10,17 @@ L.Icon.Default.mergeOptions({
   shadowUrl: markerShadow,
 })
 
-function MapView({ center }) {
+function FlyToCenter({ center }) {
+  const map = useMap()
+
+  useEffect(() => {
+    map.flyTo(center, 15)
+  }, [center, map])
+
+  return null
+}
+
+function MapView({ center, placeName }) {
   return (
     <MapContainer
       center={center}
@@ -21,8 +32,9 @@ function MapView({ center }) {
         attribution="&copy; OpenStreetMap contributors"
       />
       <Marker position={center}>
-        <Popup>Boston Common: our starting point!</Popup>
+        <Popup>{placeName}</Popup>
       </Marker>
+      <FlyToCenter center={center} />    
     </MapContainer>
   )
 }
